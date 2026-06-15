@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="de">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>zStundenplan</title>
+    <link rel="stylesheet" href="./style.css">
+    <script src="./script.js" defer></script>
+</head>
+
+<body>
+    <main class="app-shell">
+        <header class="topbar">
+            <div>
+                <p class="eyebrow">Stundenplan für Lehrer</p>
+                <h1>zStundenplan</h1>
+            </div>
+
+            <div class="week-info">
+                <span>Ansicht</span>
+                <strong>Lehrerplan</strong>
+            </div>
+
+            <button class="theme-toggle" id="themeToggle" type="button">White Mode</button>
+        </header>
+
+        <section class="plan-stage">
+            <div class="table-container glass-panel" id="tiltCard">
+                <div class="table-header">
+                    <div>
+                        <h2>Stundenplan</h2>
+                    </div>
+                    <span>Tippe auf eine Stunde zum Bearbeiten</span>
+                </div>
+
+                <table aria-label="Stundenplan">
+                    <thead>
+                        <tr>
+                            <th class="time-col">Zeit</th>
+                            <th>Montag</th>
+                            <th>Dienstag</th>
+                            <th>Mittwoch</th>
+                            <th>Donnerstag</th>
+                            <th>Freitag</th>
+                            <th>Samstag</th>
+                        </tr>
+                    </thead>
+                    <tbody id="planBody"></tbody>
+                </table>
+            </div>
+        </section>
+    </main>
+
+    <div id="currBearb" aria-hidden="true">
+        <form class="bearb-box glass-panel" id="editForm">
+            <div class="modal-head">
+                <p>Stunde bearbeiten</p>
+                <button type="button" id="closeButton" aria-label="Schliessen">x</button>
+            </div>
+
+            <label>
+                Fach / Thema
+                <input type="text" id="fachInput" placeholder="Fach eingeben">
+            </label>
+
+            <label>
+                Klasse / Gruppe
+                <input type="text" id="classInput" placeholder="Klasse zmb. 8a">
+            </label>
+
+            <label>
+                Raum
+                <input type="text" id="roomInput" placeholder="Raum xyz">
+            </label>
+
+            <label>
+                Notiz
+                <input type="text" id="noteInput" placeholder="Test, Projekt, Supplierung, usw.">
+            </label>
+
+            <label>
+                Farbe
+                <select id="colorInput">
+                    <option value="blue">Blau</option>
+                    <option value="green">Grun</option>
+                    <option value="orange">Orange</option>
+                    <option value="pink">Pink</option>
+                    <option value="violet">Violett</option>
+                </select>
+            </label>
+
+            <div class="buttons">
+                <button type="submit">Speichern</button>
+                <button type="button" id="deleteButton">Loschen</button>
+            </div>
+        </form>
+    </div>
+</body>
+
+</html>
